@@ -30,7 +30,7 @@ storm = RainStorm('gamma', loc=0.05, shape=0.15, a=1.5)
 storm = storm.compute(timestep=0.5, duration=24, rainfall=125)
 ```
 
-we can also flip the distribution so the peak intensity is in the last part of the storm instead of the beginning:
+if we want to evaluate a different storm scenario, we can flip the distribution so the peak intensity is in the last part of the storm instead of the beginning:
 
 ```python
 storm = RainStorm('gamma', loc=0.05, shape=0.15, a=1.5, flip=True)
