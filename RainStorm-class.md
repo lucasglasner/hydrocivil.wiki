@@ -1,11 +1,13 @@
 
-## Basics
+## Introduction
 Hydrology starts where a raindrop or snowflake touches the ground, for that to even happen we need some meteorology.
 
 So, the first page of the wiki is focused on the RainStorm class and all the related functions that can be used to build weather scenarios. These tools will allow the user to create synthetic storms that will be fundamental for computing flood hydrographs. 
 
 
 ***
+
+### Basics
 
 The RainStorm class is used for the construction of spatio-temporal rainfall distributions. The class can be used to build rainstorms that follow any of scipy theoretical distributions (e.g 'norm', 'skewnorm', 'gamma', etc) or the empirical rain distributions of the SCS type I, IA, II, III and the Chilean synthetic hyetographs of (Espildora and Echavarría 1979), (Benitez and Verni 1985) and (Varas 1985). 
 
