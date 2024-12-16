@@ -90,6 +90,6 @@ As we can see in the following figure, the losses where computed for the events 
 
 ## N-dimensional storm design
 
-Under certain circumstances it is needed to design storms taking account several variables. For example one might have multiple basins on different climatic conditions, or we can have multiple design scenarios with different return periods, we could even want to design the passage of a complete storm that takes account the spatial variability of the terrain, land cover and precipitation. In those scenarios we can use the RainStorm class exactly as in the 1D case taking advantage of the powerful xarray package.  
+Under certain circumstances it is needed to design storms taking account several variables. For example one might have multiple basins on different climatic conditions, or we can have multiple design scenarios with different return periods, we could even want to design the passage of a complete storm that takes account the spatial variability of the terrain, land cover and precipitation. In those scenarios we can use the RainStorm class exactly as in the 1D case taking advantage of the tools within the xarray package.  
 
 
