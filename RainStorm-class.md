@@ -17,7 +17,7 @@ storm = RainStorm('SCS_I24')
 storm = storm.compute(timestep=0.5, duration=24, rainfall=125)
 ```
 
-so now the class is working under the hood with the dimensionless SCS type I hyetograph and the related time series of the storm rainfall. To access the computed time series we can extract the inner xarray-DataArray simply by: 
+so now the class is working under the hood with the dimensionless SCS type I hyetograph and the related time series of the storm rainfall. To access the computed time series we can extract the inner data (xarray-DataArray) simply by: 
 
 ```python
 pr = storm.pr
