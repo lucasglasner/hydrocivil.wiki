@@ -30,12 +30,19 @@ storm = storm.compute(timestep=0.5, duration=24, rainfall=125)
 storm.pr.plot()
 ```
 
-Now, lets say that we want to evaluate the unfavorable condition where the peak rainfall is in the last part of the storm... In that case we can just flip our previous gamma-type storm and put the peak intensity in the end of the time series with: 
+Now lets say that this rain is homogeneously distributed in a basin characterized by a curve number of 75. Using the SCS method for abstractions we can compute the effective precipitation (runoff) like this:
 
 ```python
-storm = RainStorm('gamma', loc=0.1, shape=0.1, a=1.5, flip=True)
-storm = storm.compute(timestep=0.5, duration=24, rainfall=125)
-storm.pr.plot()
+storm = storm.infiltrate(method='SCS', cn=75)
 ```
+
+and then access to the computed losses and effective rain with:
+
+```python
+pr_eff = storm.pr_eff
+losses = storm.losses
+```
+
+
 
 
