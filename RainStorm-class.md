@@ -82,7 +82,7 @@ losses = storm.losses
 
 ![gamma_v2](https://github.com/lucasglasner/hydrocivil/blob/develop/image/example_gammastorms_v2.png)
 
-On the previous figure the losses where computed for the events with the peak intensity in the beggining and end of the storm. In both scenarios the total rainfall is $125mm$, and the effective rainfall $32.7mm$. However in the second case the maximum rainfall intensity ocurrs when the soil is already saturated which leads to a greater peak runoff. This type of phenomena is exactly what the package is intended for.
+On the previous figure the losses where computed for the events with the peak intensity in the beggining and end of the storm. In both scenarios the total rainfall is $125mm$, and the effective rainfall $32.7mm$. However in the second case the rain starts softly and the waterlogging time is much longer, the maximum rainfall intensity then happens when the soil is already saturated leading to a greater peak runoff. This type of phenomena is exactly what the package is intended for.
  
 
 
