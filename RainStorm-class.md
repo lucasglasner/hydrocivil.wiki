@@ -43,7 +43,46 @@ storm = storm.compute(timestep=0.5, duration=24, rainfall=125)
 
 ## Infiltration methods
 
+Continuing with the previous example, we could say that the designed storm is homogeneously distributed over a small basin. This basin has specific soil and land cover properties so the amount of water that effectively drains will be controlled by the potential and accumulated infiltration. Several methods have been proposed to solve this process (SCS abstractions, horton method, Green-Ampt, etc) but currently it is only implemented the SCS-Curve Number method.
 
+### SCS Curve Number method
 
+This method suggests that the ratio of the total infiltration ($F$) with the potential soil retention ($S$) is equal to the ratio of effective rainfall ($P_{e}$) against the potential runoff. For $P - I_0 \geq 0$ the method translates to:
+
+$$ \frac{F}{S} = \frac{Pe}{P-I_0} $$
+
+where $P$ is the total precipitation and $I_0$ the initial losses before soil saturation (waterlogging). Due to the continuity equation the relationship 
+$P = P_{e} + F + I_0$ must hold, so when joining with the previous equation and solving for $P_e$ the method can be summarized in:
+
+$$
+P_e = 
+\begin{cases}
+\frac{(P - I_a)^2}{(P - I_a) + S} & \text{if } P \geq I_a \\
+0 & \text{if } P < I_a
+\end{cases} 
+$$ 
+
+The potential maximum retention $S$ in $mm$ can be computed subjectively from the relationship $S = 25.4 (1000/CN + 10)$, where CN (Curve Number) is a coefficient between 0 and 100 function of land cover and hydrological soil type. Additionally from empirical data (unknown source) the methods suggests that the initial losses may be computed as a function of potential soil retention with $I_0 = r\cdot S$, where $r$ is a user-defined ratio typically between 0.05 and 0.2.
+
+The SCS method is included within the package in the following routines: 
+
+```python
+from hydrocivil.abstractions import cn_correction, SCS_MaximumRetention, SCS_EquivalentCurveNumber
+from hydrocivil.abstractions import SCS_EffectiveRainfall, SCS_Abstractions
+```
+where `cn_correction(cn_II, amc)` computes the $CN$ correction for antecedent moisture conditions (AMC: 'normal', 'wet', 'dry'), `SCS_MaximumRetention(cn)` computes the potential maximum soil retention in $mm$, `SCS_EquivalentCurveNumber(pr, pr_eff, r=0.2)` computes the equivalent curve number from a given total and effective rain, `SCS_EffectiveRainfall(pr, cn, r=0.2)` computes the water that effectively drains as a function of precipitation and curve number, and `SCS_Abstractions` computes the total losses $F$.
+
+The routines are included within the `RainStorm` class and can be used to compute infiltration of the designed storm. Following with the previous example and assuming $CN = 70$ we can compute the effective rain and losses of the design storm with:
+
+```python
+storm  = storm.infiltrate(method='SCS', cn=70, r=0.2)
+pr_eff = storm.pr_eff
+losses = storm.losses
+```
+
+![gamma_v2](https://github.com/lucasglasner/hydrocivil/blob/develop/image/example_gammastorms_v2.png)
+
+On the previous figure the losses where computed for the storm with the peak intensity in the beggining and end of the storm. In both scenarios the total rainfall is $125mm$, and the effective rainfall $32.7mm$. However in the second case the maximum rainfall intensity ocurrs when the soil is already saturated which leads to a greater peak runoff. This type of phenomena is exactly what the package is intended for.
+ 
 
 
