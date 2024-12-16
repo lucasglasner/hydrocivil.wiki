@@ -1,6 +1,6 @@
 
 ## Introduction
-Usually it is said that hydrology starts where a raindrop or snowflake touches the ground, but for that to even happen we need some meteorology. Then, the first page of the wiki is focused on the RainStorm class and all the related functions that can be used to build weather scenarios. These tools will allow the user to create synthetic storms that will be fundamental for further calculations of flood hydrographs. 
+Usually it is said that hydrology starts where a raindrop or snowflake touches the ground. However for that to even happen we need some meteorology. The first page of the wiki is focused on the RainStorm class and all the related functions that can be used to build weather scenarios. These tools will allow the user to create synthetic storms that will be fundamental for further calculations of flood hydrographs. 
 
 
 ***
