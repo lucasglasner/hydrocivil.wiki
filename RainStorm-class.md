@@ -84,5 +84,10 @@ losses = storm.losses
 
 On the previous figure the losses where computed for the events with the peak intensity in the beggining and end of the storm. In both scenarios the total rainfall is $125mm$, and the effective rainfall $32.7mm$. However in the second case the rain starts softly and the waterlogging time is much longer, the maximum rainfall intensity then happens when the soil is already saturated leading to a greater peak runoff. This type of phenomena is exactly what the package is intended for.
  
+***
+
+## N-dimensional storm design
+
+Under certain circumstances it is needed to design storms taking account several variables. For example on a project one might have multiple basins on different climatic conditions, or we can have multiple design scenarios with different return periods, we could even want to design the passage of a complete storm that takes account the spatial variability of the terrain, land cover and precipitation. In those scenarios we can use the RainStorm class exactly as in the 1D case.  
 
 
