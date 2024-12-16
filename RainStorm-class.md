@@ -2,7 +2,7 @@
 ## Basics
 Hydrology starts where a raindrop or snowflake touches the ground, for that to even happen we need some meteorology.
 
-So, the first page of the wiki is focused on the RainStorm class and all the related functions. These tools will allow the user to create synthetic storms or weather scenarios that will be useful afterwards when computing basin flood hydrographs. 
+So, the first page of the wiki is focused on the RainStorm class and all the related functions that can be used to build weather scenarios. These tools will allow the user to create synthetic storms that will be fundamental for computing flood hydrographs. 
 
 
 ***
