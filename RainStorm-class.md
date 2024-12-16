@@ -7,7 +7,7 @@ Usually it is said that hydrology starts where a raindrop or snowflake touches t
 
 ## Basic 1D storm design
 
-The RainStorm class is used for the construction of spatio-temporal rainfall distributions. The class can be used to build rainstorms that follow any of scipy theoretical distributions (e.g 'norm', 'skewnorm', 'gamma', etc) or the empirical rain distributions of the SCS type I, IA, II, III and the Chilean synthetic hyetographs of (Espildora and Echavarría 1979), (Benitez and Verni 1985) and (Varas 1985). 
+The RainStorm class is used for the construction of spatio-temporal rainfall distributions. It can be used to build rainstorms that follow any of scipy theoretical distributions (e.g 'norm', 'skewnorm', 'gamma', etc) or the empirical rain distributions of the SCS type I, IA, II, III and the Chilean synthetic hyetographs of (Espildora and Echavarría 1979), (Benitez and Verni 1985) and (Varas 1985). 
 
 Based on the README example, lets first create a simple example using SCS standards. Imagine that we want evaluate the height of a bridge for the 100-yr flood. From hystorical records it is known that the 100-yr precipitation accumulates a total of 125 mm in 24 hours. Lets say we want to distribute that rainfall in a 24-hr SCS type I storm, with pulses every half an hour. Using the RainStorm class we can do:
 
