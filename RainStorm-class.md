@@ -62,7 +62,7 @@ P_e =
 \end{cases} 
 $$ 
 
-The potential maximum retention $S$ in $mm$ can be computed subjectively from the relationship $S = 25.4 (1000/CN + 10)$, where CN (Curve Number) is a coefficient between 0 and 100 function of land cover and hydrological soil type. Additionally from empirical data (unknown source) the methods suggests that the initial losses may be computed as a function of potential soil retention with $I_0 = r\cdot S$, where $r$ is a user-defined ratio typically between 0.05 and 0.2.
+The potential maximum retention $S$ in $mm$ can be computed subjectively from the relationship $S = 25.4 (\frac{1000}{CN} + 10)$, where CN (Curve Number) is a coefficient between 0 and 100 function of land cover and hydrological soil type. Additionally from empirical data (unknown source) the methods suggests that the initial losses may be computed as a function of potential soil retention with $I_0 = r\cdot S$, where $r$ is a user-defined ratio typically between 0.05 and 0.2.
 
 The SCS method is included within the package in the following routines: 
 
