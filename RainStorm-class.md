@@ -14,6 +14,7 @@ The RainStorm class is used for the construction of spatio-temporal rainfall dis
 Based on the README example, lets first create a simple example using SCS standards. Imagine that we want evaluate the height of a bridge for the 100-yr flood. From hystorical records it is known that the 100-yr precipitation accumulates a total of 125 mm in 24 hours. Lets say we want to distribute that rainfall in a 24-hr SCS type I storm, with pulses every half an hour. Using the RainStorm class we can do:
 
 ```python
+from hydrocivil.rain import RainStorm
 storm = RainStorm('SCS_I24')
 storm = storm.compute(timestep=0.5, duration=24, rainfall=125)
 ```
