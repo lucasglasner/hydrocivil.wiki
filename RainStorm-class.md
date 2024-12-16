@@ -1,8 +1,6 @@
 
 ## Introduction
-Hydrology starts where a raindrop or snowflake touches the ground, for that to even happen we need some meteorology.
-
-So, the first page of the wiki is focused on the RainStorm class and all the related functions that can be used to build weather scenarios. These tools will allow the user to create synthetic storms that will be fundamental for computing flood hydrographs. 
+Usually it is said that hydrology starts where a raindrop or snowflake touches the ground, but for that to even happen we need some meteorology. Then, the first page of the wiki is focused on the RainStorm class and all the related functions that can be used to build weather scenarios. These tools will allow the user to create synthetic storms that will be fundamental for further calculations of flood hydrographs. 
 
 
 ***
@@ -25,26 +23,26 @@ so now the class is working with the dimensionless SCS type I hyetograph under t
 pr = storm.pr
 ``` 
 
-Now, lets say that we want to create our own rainfall distribution because we are in a climate where the SCS hyetographs doesnt work. For example, in midlatitudes is common to have cold frontal precipitation where the maximum intensity is in the beginning of the storm and progressively diminishes with time. We can model that behaviour using the gamma distribution and tuning the parameters to our own desire. The following code will do the trick: 
+Now, lets say that we want to create our own rainfall distribution because we are in a climate where the SCS hyetographs dont apply. For example, in midlatitudes is common to have cold frontal precipitation where the maximum intensity is in the beginning of the storm and progressively diminishes with time. We can model that behaviour using the gamma distribution and tuning the parameters as we wish: 
 
 ```python
-storm = RainStorm('gamma', loc=0.1, shape=0.1, a=1.5)
+storm = RainStorm('gamma', loc=0.05, shape=0.15, a=1.5)
 storm = storm.compute(timestep=0.5, duration=24, rainfall=125)
-storm.pr.plot()
 ```
 
-Now lets say that this rain is homogeneously distributed in a basin characterized by a curve number of 75. Using the SCS method for abstractions we can compute the effective precipitation (runoff) like this:
+we can also flip the distribution so the peak intensity is in the last part of the storm instead of the beginning:
 
 ```python
-storm = storm.infiltrate(method='SCS', cn=75)
+storm = RainStorm('gamma', loc=0.05, shape=0.15, a=1.5, flip=True)
+storm = storm.compute(timestep=0.5, duration=24, rainfall=125)
 ```
 
-and then access to the computed losses and effective rain with:
+![gamma_v1](https://github.com/lucasglasner/hydrocivil/blob/develop/image/example_gammastorms_v1.png)
 
-```python
-pr_eff = storm.pr_eff
-losses = storm.losses
-```
+***
+
+### Infiltration methods
+
 
 
 
